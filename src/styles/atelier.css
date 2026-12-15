@@ -70,3 +70,33 @@ a:hover { color: var(--red); }
 .social-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
 .social-labels li { display: inline-flex; gap: 6px; align-items: center; color: var(--red); font-style: normal; }
 .colophon p { margin: 8px 0 0; }
+
+.navigation [aria-current] { color: var(--red); text-decoration: underline; text-underline-offset: .35em; }
+.more { text-align: center; color: var(--red); font-size: 1rem; }
+.more a { text-decoration-thickness: 1px; text-underline-offset: .35em; }
+html:lang(zh) {
+  font-family: 'EB Garamond', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'SimSun', serif;
+  line-break: strict;
+}
+:lang(zh) .wordmark { letter-spacing: .09em; padding-left: .09em; }
+:lang(zh) .navigation, :lang(zh) .section-title { letter-spacing: .08em; }
+:lang(zh) .motto {
+  font-style: normal;
+  font-size: clamp(19px, 3.6vw, 26px);
+  letter-spacing: .045em;
+  text-wrap: balance;
+}
+:lang(zh) :is(.bio, .article-body, .vita article p) {
+  line-height: 2;
+  letter-spacing: .035em;
+  text-align: justify;
+  text-wrap: pretty;
+}
+:lang(zh) .bio { max-width: 36rem; margin-inline: auto; }
+:lang(zh) .bio p { margin: .85em 0; }
+:lang(zh) .footer > p { font-style: normal; }
+@media (max-width: 640px) {
+  html:lang(zh) { font-size: 16px; }
+  .navigation { column-gap: clamp(10px, 4vw, 24px); }
+  :lang(zh) .page { padding-inline: 20px; }
+}

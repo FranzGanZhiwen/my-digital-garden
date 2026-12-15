@@ -1,5 +1,5 @@
 ---
-import Timeline from './Timeline.astro';
+import WorkList from './WorkList.astro';
 import NoteList from './NoteList.astro';
 import AtelierFooter from './AtelierFooter.astro';
 import Masthead from './Masthead.astro';
@@ -31,20 +31,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="bio">
             <p>{bio[0]}{chinese ? '' : ' '}{bio[1]}</p>
             <p>{bio[2]}{chinese ? '……' : ' …'}</p>
+            <p>{chinese ? '在这个网站，我会每周更新随笔和文艺创作；也会随机更新其他内容。' : 'I post essays and creative writing here every week, with other updates from time to time.'}</p>
           </div>
+          <p class="more"><a href={`${base}/${lang}/about/`}>{chinese ? '想了解更多？' : 'Want to know more?'}</a></p>
         </section>
-        <Timeline lang={lang} />
         <section id="notes">
           <h2 class="section-title">❧ {chinese ? '近作' : 'Latest'}</h2>
           <NoteList lang={lang} />
         </section>
         <section id="works">
           <h2 class="section-title">❧ {chinese ? '作品' : 'Works'}<small>{chinese ? '闲暇时的造物' : 'Made in my spare time'}</small></h2>
-          <div class="project">
-            <span>2026</span>
-            <div><strong>Digital Garden</strong><br /><span>{chinese ? '用 Markdown 培育的个人花园。' : 'A personal garden grown with Markdown.'}</span></div>
-            <a href="https://github.com/FranzGanZhiwen/my-digital-garden">{chinese ? '源码' : 'Source'}</a>
-          </div>
+          <WorkList lang={lang} />
+          <p class="more"><a href={`${base}/${lang}/about/`}>{chinese ? '想了解更多？' : 'Want to know more?'}</a></p>
         </section>
       </main>
       <AtelierFooter lang={lang} closing={bio.at(-1)} />

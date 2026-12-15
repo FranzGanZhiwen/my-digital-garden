@@ -1,14 +1,15 @@
 ---
-interface Props { lang: 'zh' | 'en'; compact?: boolean; translation?: string; archive?: boolean; note?: boolean }
-const { lang, compact = false, translation, archive = false, note = false } = Astro.props;
+interface Props { lang: 'zh' | 'en'; compact?: boolean; translation?: string; page?: 'home' | 'notes' | 'works' | 'about' }
+const { lang, compact = false, translation, page = 'home' } = Astro.props;
 const chinese = lang === 'zh';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/${lang}/`;
-const nav = chinese ? ['手记', '作品', '自述'] : ['Notes', 'Works', 'About'];
-const destinations = [home + 'notes/', home + '#works', home + '#about'];
+const nav = chinese ? ['首页', '手记', '作品', '自述'] : ['Home', 'Notes', 'Works', 'About'];
+const pages = ['home', 'notes', 'works', 'about'];
+const path = (section: string) => section === 'home' ? '' : section + '/';
 const languageLink = (target: 'zh' | 'en') => {
   if (translation && target !== lang) return base + translation;
-  return `${base}/${target}/${archive || note ? 'notes/' : ''}`;
+  return `${base}/${target}/${path(page)}`;
 };
 ---
 <header class:list={['masthead', { compact }]}>
@@ -25,6 +26,6 @@ const languageLink = (target: 'zh' | 'en') => {
     : <h1 class="wordmark">{chinese ? '弗氏炼金坊' : 'Franzs Atelier'}</h1>}
   <p class="subtitle" lang="en">{chinese ? 'Franzs Atelier' : 'Odds from an alchemist’s desk'}</p>
   <nav class="navigation" aria-label={chinese ? '主导航' : 'Main navigation'}>
-    {nav.map((label, index) => <a href={destinations[index]}>{label}</a>)}
+    {nav.map((label, index) => <a href={home + path(pages[index])} aria-current={page === pages[index] ? 'page' : undefined}>{label}</a>)}
   </nav>
 </header>

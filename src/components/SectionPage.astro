@@ -1,0 +1,34 @@
+---
+import AtelierFooter from './AtelierFooter.astro';
+import Masthead from './Masthead.astro';
+import Timeline from './Timeline.astro';
+import WorkList from './WorkList.astro';
+import '../styles/atelier.css';
+
+interface Props { lang: 'zh' | 'en'; page: 'works' | 'about' }
+const { lang, page } = Astro.props;
+const chinese = lang === 'zh';
+const titles = chinese ? { about: '自述', works: '作品' } : { about: 'About', works: 'Works' };
+---
+<!doctype html>
+<html lang={chinese ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titles[page]} · {chinese ? '弗氏炼金坊' : 'Franzs Atelier'}</title>
+  </head>
+  <body>
+    <div class="page">
+      <Masthead lang={lang} page={page} compact />
+      <main>
+        {page === 'about' ? <Timeline lang={lang} /> : (
+          <section>
+            <h1 class="section-title">❧ {titles.works}</h1>
+            <WorkList lang={lang} />
+          </section>
+        )}
+      </main>
+      <AtelierFooter lang={lang} />
+    </div>
+  </body>
+</html>

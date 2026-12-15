@@ -4,7 +4,7 @@ const { lang } = Astro.props;
 const chapters = [
   {
     "year": "2011—2017",
-    "volume": "卷一 · Liber I",
+    "volume": { "zh": "卷一", "en": "Volume I" },
     "zh": {
       "title": "蒙昧之年",
       "text": "长于内陆城市的边缘。相对的自由，绝对的封闭；生活如同太阳与铁，光阴就在其间虚掷。"
@@ -16,7 +16,7 @@ const chapters = [
   },
   {
     "year": "2017—2019",
-    "volume": "卷二 · Liber II",
+    "volume": { "zh": "卷二", "en": "Volume II" },
     "zh": {
       "title": "青春之始",
       "text": "据我所知，这便是青春的开端。入大学，怀着壮志与热忱，沉迷于语言学、哲学、文学诸般学问，研读西洋典籍，探求人生之义。灵魂比宇宙略大，居所不过六人寝室。"
@@ -28,7 +28,7 @@ const chapters = [
   },
   {
     "year": "2019—2023",
-    "volume": "卷三 · Liber III",
+    "volume": { "zh": "卷三", "en": "Volume III" },
     "zh": {
       "title": "青春终章",
       "text": "新冠年代的爱情：郊区与出租屋里的爱情，让人流连忘返的街道与长廊。学术之梦幻灭，我匆忙而狼狈地离开校园，竟无一丝留恋。"
@@ -40,7 +40,7 @@ const chapters = [
   },
   {
     "year": "2023—2026",
-    "volume": "卷四 · Liber IV",
+    "volume": { "zh": "卷四", "en": "Volume IV" },
     "zh": {
       "title": "学徒岁月",
       "text": "远赴日本，另寻新生。日语苦修至高阶；在敌意的异乡盲目疾行，筑起一份事业，终至几乎失去一切。及至发现已是二十七岁，真是一桩骇人的事实。"
@@ -52,7 +52,7 @@ const chapters = [
   },
   {
     "year": "2026 —",
-    "volume": "卷五 · Liber V",
+    "volume": { "zh": "卷五", "en": "Volume V" },
     "zh": {
       "title": "未名之年",
       "text": "这一段岁月该叫什么，尚不明了。凭一次信仰之跃回到中国，在中国科技业的边缘劳作。"
@@ -64,15 +64,15 @@ const chapters = [
   }
 ];
 ---
-<section class="vita" aria-label="❧ 自述 · Vita" data-vita>
-  <h2>❧ 自述 · Vita</h2>
+<section class="vita" aria-labelledby="vita-title" data-vita>
+  <h1 id="vita-title" class="section-title">❧ {lang === 'zh' ? '自述' : 'About'}</h1>
   <div class="sequence">
     <div class="sp" aria-hidden="true"></div>
     {chapters.map((chapter, i) => (
       <article class:list={['ch', { now: i === chapters.length - 1 }]}>
         <div>
           <div class="year">{chapter.year}</div>
-          <div class="volume">{chapter.volume}</div>
+          <div class="volume">{chapter.volume[lang]}</div>
         </div>
         <div>
           <h3>{chapter[lang].title}</h3>
@@ -84,13 +84,6 @@ const chapters = [
 </section>
 
 <style>
-  .vita {
-    --serif: 'EB Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
-    font-family: var(--serif);
-    margin-top: 48px;
-    border-top: 3px double var(--rule);
-  }
-  h2 { margin: 24px 0; text-align: center; font-size: 22px; }
   .sequence { position: relative; }
   .sp {
     position: absolute;

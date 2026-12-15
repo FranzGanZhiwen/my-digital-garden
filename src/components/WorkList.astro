@@ -1,0 +1,14 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const chinese = lang === 'zh';
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/`;
+---
+<div class="project">
+  <span>2026</span>
+  <div>
+    <strong><a href={home}>Digital Garden</a></strong><br />
+    <span>{chinese ? '用 Markdown 培育的个人花园。' : 'A personal garden grown with Markdown.'}</span>
+  </div>
+  <a href="https://github.com/FranzGanZhiwen/my-digital-garden">{chinese ? '源码' : 'Source'}</a>
+</div>
