@@ -1,0 +1,168 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const chapters = [
+  {
+    "year": "2011—2017",
+    "volume": "卷一 · Liber I",
+    "zh": {
+      "title": "蒙昧之年",
+      "text": "长于内陆城市的边缘。相对的自由，绝对的封闭；生活如同太阳与铁，光阴就在其间虚掷。"
+    },
+    "en": {
+      "title": "The Formative Years",
+      "text": "Reared upon the outskirts of an inland city. A freedom that was relative, a confinement that was absolute; life was as the sun and as iron, and my hours were squandered between."
+    }
+  },
+  {
+    "year": "2017—2019",
+    "volume": "卷二 · Liber II",
+    "zh": {
+      "title": "青春之始",
+      "text": "据我所知，这便是青春的开端。入大学，怀着壮志与热忱，沉迷于语言学、哲学、文学诸般学问，研读西洋典籍，探求人生之义。灵魂比宇宙略大，居所不过六人寝室。"
+    },
+    "en": {
+      "title": "Adolescence, So Far as I Know",
+      "text": "I went up to university, full of ambition and ardour, given over to linguistics, philosophy and letters of every kind, poring over the Western canon in search of life’s meaning. My soul was a little larger than the cosmos; my dwelling, a dormitory room for six."
+    }
+  },
+  {
+    "year": "2019—2023",
+    "volume": "卷三 · Liber III",
+    "zh": {
+      "title": "青春终章",
+      "text": "新冠年代的爱情：郊区与出租屋里的爱情，让人流连忘返的街道与长廊。学术之梦幻灭，我匆忙而狼狈地离开校园，竟无一丝留恋。"
+    },
+    "en": {
+      "title": "The Finale of Adolescence",
+      "text": "A love of the plague years: a love of suburbs and rented rooms, of streets and long corridors where one would fain linger. The academic dream came to ruin, and I quit the university in haste and disgrace, without a pang of regret."
+    }
+  },
+  {
+    "year": "2023—2026",
+    "volume": "卷四 · Liber IV",
+    "zh": {
+      "title": "学徒岁月",
+      "text": "远赴日本，另寻新生。日语苦修至高阶；在敌意的异乡盲目疾行，筑起一份事业，终至几乎失去一切。及至发现已是二十七岁，真是一桩骇人的事实。"
+    },
+    "en": {
+      "title": "The Years of Apprenticeship",
+      "text": "I went to Japan to begin life anew. I studied the tongue until it grew advanced, ran blindly through a hostile land to build a career, and at last lost nearly all I had — and found, as a dreadful fact, that I was seven-and-twenty."
+    }
+  },
+  {
+    "year": "2026 —",
+    "volume": "卷五 · Liber V",
+    "zh": {
+      "title": "未名之年",
+      "text": "这一段岁月该叫什么，尚不明了。凭一次信仰之跃回到中国，在中国科技业的边缘劳作。"
+    },
+    "en": {
+      "title": "The Years of… I Know Not",
+      "text": "What these years are to be called, I know not yet. Upon a leap of faith I returned to China, where I toil at the margin of its tech industry."
+    }
+  }
+];
+---
+<section class="vita" aria-label="❧ 自述 · Vita" data-vita>
+  <h2>❧ 自述 · Vita</h2>
+  <div class="sequence">
+    <div class="sp" aria-hidden="true"></div>
+    {chapters.map((chapter, i) => (
+      <article class:list={['ch', { now: i === chapters.length - 1 }]}>
+        <div>
+          <div class="year">{chapter.year}</div>
+          <div class="volume">{chapter.volume}</div>
+        </div>
+        <div>
+          <h3>{chapter[lang].title}</h3>
+          <p>{chapter[lang].text}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .vita {
+    --serif: 'EB Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    font-family: var(--serif);
+    margin-top: 48px;
+    border-top: 3px double var(--rule);
+  }
+  h2 { margin: 24px 0; text-align: center; font-size: 22px; }
+  .sequence { position: relative; }
+  .sp {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: var(--rule);
+    transform-origin: top;
+  }
+  .ch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 12px 40px;
+    padding: 32px 0 32px 32px;
+  }
+  .ch::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 46px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--red);
+  }
+  .now::before { background: var(--red); }
+  .year { font-size: 28px; font-style: italic; color: var(--red); line-height: 1.2; }
+  .volume { font-size: 14px; letter-spacing: .08em; color: var(--muted); }
+  h3 { margin: 0 0 6px; font-size: 22px; }
+  p { margin: 0; }
+  h3:lang(en) { font-size: 21px; font-style: italic; }
+  p:lang(en) { font-size: 17px; color: var(--muted); }
+  @media (max-width: 640px) {
+    .ch { grid-template-columns: minmax(0, 1fr); }
+  }
+  @keyframes draw { from { transform: scaleY(0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes pulse { 50% { transform: scale(1.35); opacity: .55; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
+      .sp, .ch {
+        animation: rise auto ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      .sp { animation-name: draw; animation-timing-function: linear; animation-range: cover 0% cover 85%; }
+      .now::before { animation: pulse 2.4s ease-in-out infinite; }
+    }
+    .sp.entered { animation: draw 2.4s ease-out; }
+    .ch.entered { animation: rise .9s ease-out var(--delay, 0s) both; }
+    .now.entered::before { animation: pulse 2.4s ease-in-out infinite; }
+  }
+</style>
+
+<script>
+  const nativeScroll = CSS.supports('animation-timeline: view()') &&
+    CSS.supports('animation-range: entry 0% entry 70%');
+  if (!nativeScroll && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      let delay = 0;
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          if (entry.target instanceof HTMLElement && entry.target.matches(".ch")) {
+            entry.target.style.setProperty("--delay", delay + "s");
+            delay += .45;
+          }
+          entry.target.classList.add('entered');
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll('[data-vita] .sp, [data-vita] .ch').forEach(el => observer.observe(el));
+  }
+</script>
