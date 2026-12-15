@@ -1,14 +1,21 @@
 ---
-interface Props { lang: 'zh' | 'en' }
+import { worksFor } from '../lib/works';
+import type { Language } from '../lib/notes';
+import WorkLinks from './WorkLinks.astro';
+interface Props { lang: Language }
 const { lang } = Astro.props;
-const chinese = lang === 'zh';
-const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/`;
 ---
-<div class="project">
-  <span>2026</span>
-  <div>
-    <strong><a href={home}>Digital Garden</a></strong><br />
-    <span>{chinese ? '用 Markdown 培育的个人花园。' : 'A personal garden grown with Markdown.'}</span>
+{worksFor(lang).map(({ frontmatter: work, url }) => (
+  <div class="project">
+    {work.date && <span>{String(work.date).slice(0, 4)}</span>}
+    <div>
+      <strong><a href={url?.replace(/\/$/, "") + "/"}>{work.title}</a></strong>
+      {work.description && <span class="summary">{work.description}</span>}
+    </div>
+    <WorkLinks work={work} />
   </div>
-  <a href="https://github.com/FranzGanZhiwen/my-digital-garden">{chinese ? '源码' : 'Source'}</a>
-</div>
+))}
+<style>
+  .summary { display: block; }
+  .project { flex-wrap: wrap; overflow-wrap: anywhere; }
+</style>

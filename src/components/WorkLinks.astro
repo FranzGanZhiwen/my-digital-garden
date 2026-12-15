@@ -1,0 +1,21 @@
+---
+import { projectUrl } from '../lib/projectUrl';
+import type { Work } from '../lib/works';
+interface Props { work: Work }
+const { work } = Astro.props;
+const zh = work.lang === 'zh';
+const links = [
+  { url: work.demo, label: zh ? '运行' : 'Launch' },
+  { url: work.source, label: zh ? '源码' : 'Source' },
+  { url: work.download, label: zh ? '下载' : 'Download' },
+].filter(link => link.url);
+---
+{links.length > 0 && (
+  <nav aria-label={work.title}>
+    {links.map(link => <a href={projectUrl(link.url!)}>{link.label}</a>)}
+  </nav>
+)}
+<style>
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; color: var(--red); }
+  a { white-space: nowrap; }
+</style>

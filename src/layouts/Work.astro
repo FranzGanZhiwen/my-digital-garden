@@ -1,0 +1,43 @@
+---
+import Masthead from '../components/Masthead.astro';
+import AtelierFooter from '../components/AtelierFooter.astro';
+import WorkLinks from '../components/WorkLinks.astro';
+import { projectUrl } from '../lib/projectUrl';
+import type { Work } from '../lib/works';
+import '../styles/atelier.css';
+
+interface Props { frontmatter: Work }
+const { frontmatter: work } = Astro.props;
+const { lang } = work;
+const zh = lang === 'zh';
+const details = [work.date, work.type, work.version, ...(work.tags ?? [])].filter(Boolean);
+---
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{work.title} · {zh ? '弗氏炼金坊' : 'Franzs Atelier'}</title>
+    {work.description && <meta name="description" content={work.description} />}
+  </head>
+  <body>
+    <div class="page">
+      <Masthead lang={lang} page="works" translation={work.translation} compact />
+      <main class="reading">
+        <header class="article-header">
+          <h1>{work.title}</h1>
+          {details.length > 0 && <small>{details.join(' · ')}</small>}
+          {work.description && <p>{work.description}</p>}
+          <WorkLinks work={work} />
+        </header>
+        {work.cover && <img src={projectUrl(work.cover)} alt={work.title} />}
+        <slot />
+      </main>
+      <AtelierFooter lang={lang} />
+    </div>
+  </body>
+</html>
+<style>
+  main { overflow-wrap: anywhere; }
+  main :global(img) { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+</style>
