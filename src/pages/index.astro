@@ -1,0 +1,32 @@
+---
+import type { MarkdownInstance } from 'astro';
+
+const notes = Object.values(
+  import.meta.glob<MarkdownInstance<{ title?: string }>>('./notes/*.md', {
+    eager: true,
+  }),
+).map((note) => ({
+  title: note.frontmatter.title ?? note.file.split('/').pop()?.replace(/\.md$/, ''),
+  url: note.url,
+}));
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>笔记</title>
+  </head>
+  <body>
+    <main>
+      <h1>笔记</h1>
+      <ul>
+        {notes.map((note) => (
+          <li>
+            <a href={note.url}>{note.title}</a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
