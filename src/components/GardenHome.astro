@@ -42,7 +42,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <section id="works">
           <h2 class="section-title">❧ {chinese ? '作品' : 'Works'}<small>{chinese ? '闲暇时的造物' : 'Made in my spare time'}</small></h2>
           <WorkList lang={lang} />
-          <p class="more"><a href={`${base}/${lang}/about/`}>{chinese ? '想了解更多？' : 'Want to know more?'}</a></p>
         </section>
       </main>
       <AtelierFooter lang={lang} closing={bio.at(-1)} />
