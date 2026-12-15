@@ -1,22 +1,14 @@
 ---
-import type { MarkdownInstance } from 'astro';
+import NoteList from './NoteList.astro';
+import AtelierFooter from './AtelierFooter.astro';
 import Masthead from './Masthead.astro';
 import '../styles/atelier.css';
 
 interface Props { lang: 'zh' | 'en'; title: string; motto: string; bio: string[] }
-interface Note { title?: string; date?: string; stage?: 'nigredo' | 'albedo' | 'rubedo' }
 const { lang, title, motto, bio } = Astro.props;
 const chinese = lang === 'zh';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const notes = Object.values(import.meta.glob<MarkdownInstance<Note>>('../pages/notes/*.md', { eager: true }))
-  .sort((a, b) => (b.frontmatter.date ?? '').localeCompare(a.frontmatter.date ?? ''));
-const stages = chinese
-  ? { nigredo: '黑化', albedo: '白化', rubedo: '赤化' }
-  : { nigredo: 'Nigredo', albedo: 'Albedo', rubedo: 'Rubedo' };
-const shelves = chinese
-  ? [['卷一', '东瀛旧事', '留学与工作见闻'], ['卷二', '深圳夜班', '打工战士手记'], ['卷三', '语言之间', '德语、日语与命名']]
-  : [['Volume I', 'Japan Revisited', 'Notes on studying and working abroad'], ['Volume II', 'Shenzhen Night Shift', 'Dispatches from a working life'], ['Volume III', 'Between Languages', 'German, Japanese, and the names we choose']];
-const month = new Intl.DateTimeFormat(chinese ? 'zh-CN' : 'en', { month: 'short', timeZone: 'UTC' });
+
 ---
 <!doctype html>
 <html lang={chinese ? 'zh-CN' : 'en'}>
@@ -40,25 +32,9 @@ const month = new Intl.DateTimeFormat(chinese ? 'zh-CN' : 'en', { month: 'short'
             <p>{bio[2]}{chinese ? '……' : ' …'}</p>
           </div>
         </section>
-        <section id="shelves">
-          <h2 class="section-title">❧ {chinese ? '书架' : 'Shelves'}<small>{chinese ? '按主题整理的阅读路径' : 'Paths through the garden'}</small></h2>
-          <div class="shelves">
-            {shelves.map(([volume, heading, description]) => (
-              <div class="shelf"><em>{volume}</em><h3>{heading}</h3><p>{description}</p></div>
-            ))}
-          </div>
-        </section>
         <section id="notes">
           <h2 class="section-title">❧ {chinese ? '近作' : 'Latest'}</h2>
-          <ul class="note-list">
-            {notes.map(({ frontmatter, url, file }) => (
-              <li class="note-row">
-                {frontmatter.date && <time class="note-date" datetime={frontmatter.date}>{month.format(new Date(frontmatter.date))}</time>}
-                <a href={url}>{frontmatter.title ?? file.split('/').pop()?.replace(/\.md$/, '')}</a>
-                {frontmatter.stage && <small>{stages[frontmatter.stage]}</small>}
-              </li>
-            ))}
-          </ul>
+          <NoteList lang={lang} />
         </section>
         <section id="works">
           <h2 class="section-title">❧ {chinese ? '作品' : 'Works'}<small>{chinese ? '闲暇时的造物' : 'Made in my spare time'}</small></h2>
@@ -69,11 +45,7 @@ const month = new Intl.DateTimeFormat(chinese ? 'zh-CN' : 'en', { month: 'short'
           </div>
         </section>
       </main>
-      <footer class="footer">
-        <p>{bio.at(-1)}</p>
-        <div class="finis">—— {chinese ? '终 · ' : ''}FINIS ——</div>
-        <p class="colophon" lang="en">2026, powered by alchemist thinking machine</p>
-      </footer>
+      <AtelierFooter lang={lang} closing={bio.at(-1)} />
     </div>
   </body>
 </html>

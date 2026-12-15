@@ -1,16 +1,20 @@
 ---
-interface Props { lang: 'zh' | 'en'; compact?: boolean }
-const { lang, compact = false } = Astro.props;
+interface Props { lang: 'zh' | 'en'; compact?: boolean; translation?: string; archive?: boolean; note?: boolean }
+const { lang, compact = false, translation, archive = false, note = false } = Astro.props;
 const chinese = lang === 'zh';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/${lang}/`;
-const nav = chinese ? ['手记', '书架', '作品', '自述'] : ['Notes', 'Shelves', 'Works', 'About'];
-const sections = ['notes', 'shelves', 'works', 'about'];
+const nav = chinese ? ['手记', '作品', '自述'] : ['Notes', 'Works', 'About'];
+const destinations = [home + 'notes/', home + '#works', home + '#about'];
+const languageLink = (target: 'zh' | 'en') => {
+  if (translation && target !== lang) return base + translation;
+  return `${base}/${target}/${archive || note ? 'notes/' : ''}`;
+};
 ---
 <header class:list={['masthead', { compact }]}>
   <nav class="languages" aria-label={chinese ? '语言' : 'Language'}>
-    <a href={`${base}/zh/`} lang="zh-CN" hreflang="zh-CN" aria-current={chinese ? 'page' : undefined}>中</a>
-    <a href={`${base}/en/`} lang="en" hreflang="en" aria-current={!chinese ? 'page' : undefined}>EN</a>
+    <a href={chinese ? undefined : languageLink('zh')} lang="zh-CN" hreflang="zh-CN" aria-current={chinese ? 'page' : undefined}>中</a>
+    <a href={!chinese ? undefined : languageLink('en')} lang="en" hreflang="en" aria-current={!chinese ? 'page' : undefined}>EN</a>
   </nav>
   <svg class="crest" width="56" height="68" viewBox="0 0 56 68" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
     <path d="M22 6h12M24 6v18a22 22 0 1 0 8 0V6M9 48h38"/>
@@ -21,6 +25,6 @@ const sections = ['notes', 'shelves', 'works', 'about'];
     : <h1 class="wordmark">{chinese ? '弗氏炼金坊' : 'Franzs Atelier'}</h1>}
   <p class="subtitle" lang="en">{chinese ? 'Franzs Atelier' : 'Odds from an alchemist’s desk'}</p>
   <nav class="navigation" aria-label={chinese ? '主导航' : 'Main navigation'}>
-    {nav.map((label, index) => <a href={`${compact ? home : ''}#${sections[index]}`}>{label}</a>)}
+    {nav.map((label, index) => <a href={destinations[index]}>{label}</a>)}
   </nav>
 </header>

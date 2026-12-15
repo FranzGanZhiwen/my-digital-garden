@@ -1,36 +1,39 @@
 ---
+import AtelierFooter from '../components/AtelierFooter.astro';
 import Masthead from '../components/Masthead.astro';
 import '../styles/atelier.css';
 
 const { frontmatter, headings = [] } = Astro.props;
 const sections = headings.filter(({ depth }: { depth: number }) => depth === 2);
-const stage = { nigredo: '黑化', albedo: '白化', rubedo: '赤化' }[frontmatter.stage as 'nigredo' | 'albedo' | 'rubedo'];
+const lang = frontmatter.lang === 'en' ? 'en' : 'zh';
+const chinese = lang === 'zh';
+const siteTitle = chinese ? '弗氏炼金坊' : 'Franzs Atelier';
+const tocLabel = chinese ? '本篇目次' : 'Contents';
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={chinese ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{frontmatter.title} · 弗氏炼金坊</title>
+    <title>{frontmatter.title} · {siteTitle}</title>
   </head>
   <body>
     <div class="page">
-      <Masthead lang="zh" compact />
+      <Masthead lang={lang} translation={frontmatter.translation} compact note />
       <main>
         <article class="reading">
           <header class="article-header">
             <h1>{frontmatter.title}</h1>
-            {stage && <small>{stage}</small>}
           </header>
           {sections.length > 0 && (
-            <nav class="toc" aria-label="本篇目次"><strong>本篇目次</strong>
+            <nav class="toc" aria-label={tocLabel}><strong>{tocLabel}</strong>
               <ul>{sections.map(({ slug, text }: { slug: string; text: string }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
             </nav>
           )}
           <div class="article-body"><slot /></div>
         </article>
       </main>
-      <footer class="footer"><div class="finis">—— 终 · FINIS ——</div><p class="colophon" lang="en">2026, powered by alchemist thinking machine</p></footer>
+      <AtelierFooter lang={lang} />
     </div>
   </body>
 </html>

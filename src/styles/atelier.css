@@ -2,7 +2,6 @@
 
 :root {
   --paper: #f4eddc;
-  --leaf: #ebe1ca;
   --rule: #b9a67f;
   --ink: #2a2118;
   --muted: #66573f;
@@ -41,18 +40,11 @@ a:hover { color: var(--red); }
 .motto { text-align: center; font-size: clamp(22px, 3vw, 28px); font-style: italic; margin: 48px 0 32px; }
 .section-title { text-align: center; margin: 56px 0 16px; font-size: 26px; }
 .section-title small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: .08em; }
-.shelves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 4px; }
-.shelf {
-  border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 4px;
-  padding: 20px; text-align: center; background: var(--leaf);
-}
-.shelf em, .finis, .note-date { color: var(--red); }
-.shelf h3 { margin: 4px 0; font-size: 20px; }
-.shelf p { margin: 0; color: var(--muted); font-size: 15px; }
+.finis, .note-date { color: var(--red); }
 .note-list { padding: 0; list-style: none; }
 .note-row, .project { display: flex; gap: 4px 20px; padding: 10px 0; border-bottom: 1px dotted var(--rule); }
 .note-row a, .project div { flex: 1; min-width: 0; }
-.note-row small, .project span { color: var(--muted); }
+.project span { color: var(--muted); }
 .note-date { min-width: 3.5rem; font-style: italic; }
 .footer { text-align: center; padding: 48px 0 40px; color: var(--muted); font-style: italic; }
 .finis { letter-spacing: .25em; }
@@ -70,8 +62,11 @@ a:hover { color: var(--red); }
   float: left; font-size: 4.2rem; line-height: 1; margin: 0 .18em 0 0; color: var(--red); font-weight: 700;
 }
 @media (max-width: 640px) {
-  .shelves { grid-template-columns: 1fr; gap: 20px; }
   .motto { margin: 24px 0; line-height: 1.5; }
   .project { flex-wrap: wrap; }
   .project div { flex-basis: 65%; }
 }
+
+.social-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+.social-labels li { display: inline-flex; gap: 6px; align-items: center; color: var(--red); font-style: normal; }
+.colophon p { margin: 8px 0 0; }

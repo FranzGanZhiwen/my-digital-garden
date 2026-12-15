@@ -1,0 +1,17 @@
+---
+import { notesFor, type Language } from '../lib/notes';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const month = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en', {
+  month: 'short',
+  timeZone: 'UTC',
+});
+---
+<ul class="note-list">
+  {notesFor(lang).map(({ frontmatter, url, file }) => (
+    <li class="note-row">
+      {frontmatter.date && <time class="note-date" datetime={frontmatter.date}>{month.format(new Date(frontmatter.date))}</time>}
+      <a href={url}>{frontmatter.title ?? file.split('/').pop()?.replace(/\.md$/, '')}</a>
+    </li>
+  ))}
+</ul>
