@@ -1,0 +1,85 @@
+---
+import type { MarkdownInstance } from 'astro';
+
+interface Props {
+  lang: 'zh' | 'en';
+  title: string;
+  motto: string;
+  bio: string[];
+}
+
+const { lang, title, motto, bio } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const alternate = lang === 'zh' ? 'en' : 'zh';
+const notes = Object.values(
+  import.meta.glob<MarkdownInstance<{ title?: string }>>('../pages/notes/*.md', { eager: true }),
+);
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <nav aria-label={lang === 'zh' ? '语言' : 'Language'}>
+        <a href={`${base}/${alternate}/`} hreflang={alternate} lang={alternate}>
+          {alternate === 'en' ? 'English' : '中文'}
+        </a>
+      </nav>
+    </header>
+    <main>
+      <h1>{title}</h1>
+      <p class="motto">{motto}</p>
+      <div class="bio">
+        {bio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <section aria-labelledby="notes">
+        <h2 id="notes">{lang === 'zh' ? '笔记' : 'Notes'}</h2>
+        <ul>
+          {notes.map((note) => (
+            <li><a href={note.url}>{note.frontmatter.title ?? note.file.split('/').pop()?.replace(/\.md$/, '')}</a></li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    background: #faf6ee;
+    color: #29231e;
+    font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", serif;
+  }
+  :global(body) {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.5rem clamp(1.2rem, 5vw, 3rem) 4rem;
+    font-size: 1.075rem;
+    line-height: 1.8;
+  }
+  header { text-align: right; }
+  main { margin-top: clamp(1rem, 5vw, 3rem); }
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4.6rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+  .motto {
+    color: #6b3e2d;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    line-height: 1.45;
+    margin: 1rem 0 2rem;
+  }
+  .bio p { margin: 0 0 1rem; }
+  section {
+    border-top: 1px solid #c5b8a6;
+    margin-top: 2.5rem;
+    padding-top: .5rem;
+  }
+  a { color: #664032; text-underline-offset: .2em; }
+  a:hover { color: #302017; }
+</style>
