@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;700&display=swap');
+
+:root {
+  --paper: #f4eddc;
+  --leaf: #ebe1ca;
+  --rule: #b9a67f;
+  --ink: #2a2118;
+  --muted: #66573f;
+  --red: #8c2f1b;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.9 'EB Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.page { max-width: 760px; margin-inline: auto; padding-inline: 24px; }
+.masthead { text-align: center; padding-top: 16px; }
+.languages { display: flex; justify-content: flex-end; gap: 8px; }
+.languages > * {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--rule); border-radius: 50%; font-size: 14px; text-decoration: none;
+}
+.languages [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.crest { display: block; margin-inline: auto; color: var(--red); }
+.wordmark { font-size: clamp(34px, 7vw, 68px); font-weight: 700; line-height: 1.3; margin: 0; }
+.masthead.compact .wordmark { font-size: 32px; }
+.wordmark a, .navigation a { text-decoration: none; }
+.subtitle { margin: 0 0 20px; color: var(--muted); font-style: italic; }
+.navigation {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px clamp(14px, 5vw, 40px);
+  padding: 8px 0; border-block: 3px double var(--rule);
+}
+.illustration { margin: 36px 0 0; }
+.illustration img {
+  display: block; width: 100%; height: auto;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 82%, transparent);
+}
+.motto { text-align: center; font-size: clamp(22px, 3vw, 28px); font-style: italic; margin: 48px 0 32px; }
+.section-title { text-align: center; margin: 56px 0 16px; font-size: 26px; }
+.section-title small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: .08em; }
+.shelves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 4px; }
+.shelf {
+  border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 4px;
+  padding: 20px; text-align: center; background: var(--leaf);
+}
+.shelf em, .finis, .note-date { color: var(--red); }
+.shelf h3 { margin: 4px 0; font-size: 20px; }
+.shelf p { margin: 0; color: var(--muted); font-size: 15px; }
+.note-list { padding: 0; list-style: none; }
+.note-row, .project { display: flex; gap: 4px 20px; padding: 10px 0; border-bottom: 1px dotted var(--rule); }
+.note-row a, .project div { flex: 1; min-width: 0; }
+.note-row small, .project span { color: var(--muted); }
+.note-date { min-width: 3.5rem; font-style: italic; }
+.footer { text-align: center; padding: 48px 0 40px; color: var(--muted); font-style: italic; }
+.finis { letter-spacing: .25em; }
+.colophon { border-top: 3px double var(--rule); margin: 32px 0 0; padding-top: 16px; font-size: 14px; }
+.reading { max-width: 700px; margin: auto; }
+.article-header { text-align: center; padding: 48px 0 24px; }
+.article-header h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.4; margin: 8px 0; }
+.article-header small { color: var(--muted); }
+.toc { border: 1px solid var(--rule); padding: 12px 24px; margin-bottom: 32px; font-size: 16px; }
+.toc ul { margin-block: 4px; }
+.reading h2 { text-align: center; margin-top: 40px; font-size: 24px; }
+.reading blockquote { text-align: center; margin: 32px clamp(12px, 5vw, 40px); font-style: italic; font-size: 22px; }
+.reading .article-body a { color: var(--red); }
+.article-body > p:first-of-type::first-letter, :lang(en) .bio > p:first-child::first-letter {
+  float: left; font-size: 4.2rem; line-height: 1; margin: 0 .18em 0 0; color: var(--red); font-weight: 700;
+}
+@media (max-width: 640px) {
+  .shelves { grid-template-columns: 1fr; gap: 20px; }
+  .motto { margin: 24px 0; line-height: 1.5; }
+  .project { flex-wrap: wrap; }
+  .project div { flex-basis: 65%; }
+}

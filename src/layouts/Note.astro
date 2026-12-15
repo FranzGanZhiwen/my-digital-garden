@@ -1,0 +1,36 @@
+---
+import Masthead from '../components/Masthead.astro';
+import '../styles/atelier.css';
+
+const { frontmatter, headings = [] } = Astro.props;
+const sections = headings.filter(({ depth }: { depth: number }) => depth === 2);
+const stage = { nigredo: '黑化', albedo: '白化', rubedo: '赤化' }[frontmatter.stage as 'nigredo' | 'albedo' | 'rubedo'];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{frontmatter.title} · 弗氏炼金坊</title>
+  </head>
+  <body>
+    <div class="page">
+      <Masthead lang="zh" compact />
+      <main>
+        <article class="reading">
+          <header class="article-header">
+            <h1>{frontmatter.title}</h1>
+            {stage && <small>{stage}</small>}
+          </header>
+          {sections.length > 0 && (
+            <nav class="toc" aria-label="本篇目次"><strong>本篇目次</strong>
+              <ul>{sections.map(({ slug, text }: { slug: string; text: string }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+            </nav>
+          )}
+          <div class="article-body"><slot /></div>
+        </article>
+      </main>
+      <footer class="footer"><div class="finis">—— 终 · FINIS ——</div><p class="colophon" lang="en">2026, powered by alchemist thinking machine</p></footer>
+    </div>
+  </body>
+</html>
