@@ -10,7 +10,7 @@ interface NoteMetadata {
 }
 
 const notes = Object.values(import.meta.glob<MarkdownInstance<NoteMetadata>>(
-  ['../pages/notes/*.md', '../pages/en/notes/*.md'],
+  ['../pages/zh/notes/*.md', '../pages/en/notes/*.md'],
   { eager: true },
 ));
 

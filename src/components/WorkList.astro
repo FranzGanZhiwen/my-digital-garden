@@ -2,17 +2,24 @@
 import { worksFor } from '../lib/works';
 import type { Language } from '../lib/notes';
 import WorkLinks from './WorkLinks.astro';
-interface Props { lang: Language }
-const { lang } = Astro.props;
+import { listGroups, monthYear } from '../lib/archive';
+interface Props { lang: Language; limit?: number }
+const { lang, limit } = Astro.props;
+const groups = listGroups(worksFor(lang), lang, limit);
 ---
-{worksFor(lang).map(({ frontmatter: work, url }) => (
-  <div class="project">
-    {work.date && <span>{String(work.date).slice(0, 4)}</span>}
-    <div>
-      <strong><a href={url?.replace(/\/$/, "") + "/"}>{work.title}</a></strong>
-      {work.description && <span class="summary">{work.description}</span>}
-    </div>
-    <WorkLinks work={work} />
+{groups.map(({ year, entries }) => (
+  <div>
+    {year && <h2 class="archive-year">{year}</h2>}
+    {entries.map(({ frontmatter: work, url }) => (
+      <div class="project">
+        {work.date && <time class="note-date" datetime={work.date}>{monthYear(work.date)}</time>}
+        <div>
+          <strong><a href={url?.replace(/\/$/, "") + "/"}>{work.title}</a></strong>
+          {work.description && <span class="summary">{work.description}</span>}
+        </div>
+        <WorkLinks work={work} />
+      </div>
+    ))}
   </div>
 ))}
 <style>

@@ -1,6 +1,6 @@
 ---
 title: 第一篇测试笔记
-layout: ../../layouts/Note.astro
+layout: ../../../layouts/Note.astro
 date: "2026-12-15"
 lang: zh
 translation: /en/notes/first-note/

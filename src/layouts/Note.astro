@@ -24,6 +24,7 @@ const tocLabel = chinese ? '本篇目次' : 'Contents';
         <article class="reading">
           <header class="article-header">
             <h1>{frontmatter.title}</h1>
+            {frontmatter.date && <small><time datetime={frontmatter.date}>{frontmatter.date}</time></small>}
           </header>
           {sections.length > 0 && (
             <nav class="toc" aria-label={tocLabel}><strong>{tocLabel}</strong>

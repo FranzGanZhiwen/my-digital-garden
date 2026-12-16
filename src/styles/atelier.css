@@ -45,7 +45,8 @@ a:hover { color: var(--red); }
 .note-row, .project { display: flex; gap: 4px 20px; padding: 10px 0; border-bottom: 1px dotted var(--rule); }
 .note-row a, .project div { flex: 1; min-width: 0; }
 .project span { color: var(--muted); }
-.note-date { min-width: 3.5rem; font-style: italic; }
+.archive-year { margin: 1.5em 0 .4em; font-size: 1.25rem; }
+.note-date { white-space: nowrap; min-width: 5.5em; font-style: italic; }
 .footer { text-align: center; padding: 48px 0 40px; color: var(--muted); font-style: italic; }
 .finis { letter-spacing: .25em; }
 .colophon { border-top: 3px double var(--rule); margin: 32px 0 0; padding-top: 16px; font-size: 14px; }
