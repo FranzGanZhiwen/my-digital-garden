@@ -57,9 +57,11 @@ a:hover { color: var(--red); }
 .toc { border: 1px solid var(--rule); padding: 12px 24px; margin-bottom: 32px; font-size: 16px; }
 .toc ul { margin-block: 4px; }
 .reading h2 { text-align: center; margin-top: 40px; font-size: 24px; }
-.reading blockquote { text-align: center; margin: 32px clamp(12px, 5vw, 40px); font-style: italic; font-size: 22px; }
+.reading > blockquote { text-align: center; margin: 32px clamp(12px, 5vw, 40px); font-style: italic; font-size: 22px; }
+.article-body blockquote { margin: 1em 0; padding-inline-start: 1em; border-inline-start: 1px solid var(--rule); text-align: left; font-style: normal; font-size: inherit; }
+.article-body blockquote p { margin: .4em 0; }
 .reading .article-body a { color: var(--red); }
-.article-body > p:first-of-type::first-letter, :lang(en) .bio > p:first-child::first-letter {
+:lang(en) .bio > p:first-child::first-letter {
   float: left; font-size: 4.2rem; line-height: 1; margin: 0 .18em 0 0; color: var(--red); font-weight: 700;
 }
 @media (max-width: 640px) {
