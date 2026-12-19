@@ -1,0 +1,41 @@
+/* Only note detail pages use this stylesheet. */
+.reading.note {
+  max-width: 33em;
+  font-size: clamp(19px, 1.05rem + .4vw, 21px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.note:lang(zh) {
+  max-width: 34em;
+  font-size: clamp(17px, 1rem + .14vw, 19px);
+  line-height: 1.95;
+  letter-spacing: .02em;
+  line-break: strict;
+}
+.note .article-header { padding: 2em 0 1.4em; }
+.note .article-header h1 { text-wrap: balance; }
+.note .article-header small { font-variant-numeric: lining-nums; }
+.note .article-body > p {
+  margin: 0 0 1em;
+  text-align: justify;
+  text-align-last: start;
+}
+.note:lang(en) .article-body > p {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+.note .article-body a { color: var(--red); }
+.note blockquote {
+  margin: 1.2em 0;
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--rule);
+  text-align: left;
+  font-style: normal;
+  font-size: inherit;
+}
+.note blockquote p { margin: .4em 0; }
+.note .toc { border: 1px solid var(--rule); padding: 12px 24px; margin-bottom: 32px; font-size: 16px; }
+.note .toc ul { margin-block: 4px; }
+.note img { max-width: 100%; height: auto; }
+.note pre { overflow-x: auto; }

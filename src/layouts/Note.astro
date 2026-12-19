@@ -2,6 +2,7 @@
 import AtelierFooter from '../components/AtelierFooter.astro';
 import Masthead from '../components/Masthead.astro';
 import '../styles/atelier.css';
+import '../styles/notes.css';
 
 const { frontmatter, headings = [] } = Astro.props;
 const sections = headings.filter(({ depth }: { depth: number }) => depth === 2);
@@ -21,7 +22,7 @@ const tocLabel = chinese ? '本篇目次' : 'Contents';
     <div class="page">
       <Masthead lang={lang} translation={frontmatter.translation} compact page="notes" />
       <main>
-        <article class="reading">
+        <article class="reading note">
           <header class="article-header">
             <h1>{frontmatter.title}</h1>
             {frontmatter.date && <small><time datetime={frontmatter.date}>{frontmatter.date}</time></small>}

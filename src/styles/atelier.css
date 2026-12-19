@@ -54,13 +54,8 @@ a:hover { color: var(--red); }
 .article-header { text-align: center; padding: 48px 0 24px; }
 .article-header h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.4; margin: 8px 0; }
 .article-header small { color: var(--muted); }
-.toc { border: 1px solid var(--rule); padding: 12px 24px; margin-bottom: 32px; font-size: 16px; }
-.toc ul { margin-block: 4px; }
 .reading h2 { text-align: center; margin-top: 40px; font-size: 24px; }
 .reading > blockquote { text-align: center; margin: 32px clamp(12px, 5vw, 40px); font-style: italic; font-size: 22px; }
-.article-body blockquote { margin: 1em 0; padding-inline-start: 1em; border-inline-start: 1px solid var(--rule); text-align: left; font-style: normal; font-size: inherit; }
-.article-body blockquote p { margin: .4em 0; }
-.reading .article-body a { color: var(--red); }
 :lang(en) .bio > p:first-child::first-letter {
   float: left; font-size: 4.2rem; line-height: 1; margin: 0 .18em 0 0; color: var(--red); font-weight: 700;
 }
@@ -89,7 +84,7 @@ html:lang(zh) {
   letter-spacing: .045em;
   text-wrap: balance;
 }
-:lang(zh) :is(.bio, .article-body, .vita article p) {
+:lang(zh) :is(.bio, .vita article p) {
   line-height: 2;
   letter-spacing: .035em;
   text-align: justify;
